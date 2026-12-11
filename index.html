@@ -1333,91 +1333,7 @@ V.usuarios = () => {
 function imprimirCarnes(ps) {
   if (!ps.length) return toast('Elija al menos un carnet vigente');
   const css = [...document.querySelectorAll('style')].map(s => s.outerHTML).join('');
-  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Carnets para imprimir</title>${css}<style>@page{size:85.6mm 54mm;margin:0}html,body{margin:0;background:#fff}.carne{width:85.6mm!important;border-radius:0!important;box-shadow:none!important;page-break-after:always;break-after:page}</style></head><body>${ps.map(p => carneFrente(p) + carneReverso(p)).join('')}
-<style id="tema-oscuro">
-/* ===== TEMA OSCURO tipo vidrio (10 dic 2026), generado. Para volver al diseño claro, borrar desde aquí hasta FIN TEMA OSCURO. ===== */
-@media screen{
-:root{color-scheme:dark}
-html,body{background:radial-gradient(900px 620px at 18% 4%,rgba(74,155,232,.26),transparent 70%),radial-gradient(900px 700px at 92% 45%,rgba(24,102,176,.20),transparent 70%),#040D1A fixed;color:#E6EEF7}
-body{background:radial-gradient(900px 620px at 18% 4%,rgba(74,155,232,.26),transparent 70%),radial-gradient(900px 700px at 92% 45%,rgba(24,102,176,.20),transparent 70%),#040D1A fixed;color:#E6EEF7}
-body::before{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.barra{background:rgba(8,22,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.marca{color:#8FCBFF}
-.marca small{color:#A9BACB}
-.perfil{color:#A9BACB}
-.perfil select{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav.menu{background:rgba(8,22,40,.94);border-right-color:rgba(74,155,232,.24);border-bottom-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav.menu button{color:#E6EEF7}
-nav.menu button:hover{background:rgba(14,34,60,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav.menu button.on{background:rgba(14,34,60,.94);color:#8FCBFF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-nav.menu .grupo{color:#A9BACB}
-.tit-p h1{color:#8FCBFF}
-.tit-p p{color:#A9BACB}
-.caja{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.cifra{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.cifra b{color:#8FCBFF}
-.cifra span{color:#A9BACB}
-.btn.l{background:rgba(74,155,232,.12);color:#8FCBFF}
-.btn.l:hover{background:rgba(74,155,232,.12)}
-.btn.r{background:rgba(74,155,232,.12);color:#E2A59F}
-label.c{color:#A9BACB}
-input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);color:#E6EEF7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.tabla{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-th{color:#A9BACB;background:rgba(255,255,255,.045);border-bottom-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-td{border-bottom-color:rgba(74,155,232,.24)}
-.p-ok{background:rgba(74,155,232,.12);color:#8FCBFF}
-.p-no{background:rgba(74,155,232,.12);color:#E2A59F}
-.p-esp{background:rgba(255,255,255,.045);color:#DEC29A;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.p-int{background:rgba(74,155,232,.12);color:#8FCBFF}
-.mini{background:rgba(74,155,232,.12)}
-.aviso.rojo{background:rgba(74,155,232,.12);color:#E2A59F;border-color:rgba(74,155,232,.24)}
-.aviso.azul{background:rgba(74,155,232,.12);color:#8FCBFF;border-color:rgba(74,155,232,.24)}
-.aviso.verde{background:rgba(74,155,232,.12);color:#8FCBFF;border-color:rgba(74,155,232,.24)}
-.nota{color:#A9BACB}
-.carne .cab .lg{background:rgba(8,22,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.carne .foto{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.carne .qr{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.carne .sello{border-color:rgba(74,155,232,.24)}
-.carne.reverso{color:#E6EEF7}
-.carne.reverso .fondo{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.carne.reverso .firma{color:#A9BACB}
-.carne.reverso .sg{color:#A9BACB}
-.verif .ficha img{background:rgba(74,155,232,.12)}
-.hoja{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.ventana{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.ventana h2{color:#8FCBFF}
-.chip{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.plan{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.plan b{color:#8FCBFF}
-.hero h1{color:#8FCBFF}
-.hero p{color:#A9BACB}
-.sec>h2{color:#8FCBFF}
-.tarjeta{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.tarjeta>b{color:#8FCBFF}
-.foto-sec{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.foto-sec figcaption{background:rgba(255,255,255,.045);color:#A9BACB;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-details.faq{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-details.faq p{color:#A9BACB}
-input[type=checkbox]{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-label.chk{color:#E6EEF7}
-.ojo{background:rgba(74,155,232,.12);color:#8FCBFF}
-.enlace{color:#8FCBFF}
-h2.sub{color:#8FCBFF}
-.barra-fija{background:rgba(8,22,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.pieapp{color:#A9BACB}
-html,body{background:radial-gradient(900px 620px at 18% 4%,rgba(74,155,232,.26),transparent 70%),radial-gradient(900px 700px at 92% 45%,rgba(24,102,176,.20),transparent 70%),#040D1A fixed}
-input,select,textarea{background-color:rgba(255,255,255,.06);color:#E6EEF7;border-color:rgba(74,155,232,.24)}
-input::placeholder,textarea::placeholder{color:#7F93A8}
-select option{background:#0A1A30;color:#E6EEF7}
-h1,h2,h3{letter-spacing:-.3px}
-[style*="background:#fff"],[style*="background: #fff"],[style*="background:white"],[style*="background-color:#fff"],[style*="background:#FFF"],[style*="background:#ffffff"],[style*="background:#F4F8FB"],[style*="background:#f4f8fb"]{background:rgba(255,255,255,.045)!important}
-[style*="color:#1C2B39"],[style*="color:#1c2b39"],[style*="color:#333"],[style*="color:#222"],[style*="color:#000"]{color:#E6EEF7!important}
-::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#040D1A}::-webkit-scrollbar-thumb{background:rgba(74,155,232,.35);border-radius:8px}
-html{background-color:#040D1A}body{background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh}
-}
-/* ===== FIN TEMA OSCURO ===== */
-</style>
-</body></html>`;
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Carnets para imprimir</title>${css}<style>@page{size:85.6mm 54mm;margin:0}html,body{margin:0;background:#fff}.carne{width:85.6mm!important;border-radius:0!important;box-shadow:none!important;page-break-after:always;break-after:page}</style></head><body>${ps.map(p => carneFrente(p) + carneReverso(p)).join('')}</body></html>`;
   const f = document.createElement('iframe'); f.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0'; document.body.appendChild(f);
   f.contentDocument.open(); f.contentDocument.write(html); f.contentDocument.close();
   setTimeout(() => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('Su navegador no dejó abrir la impresión. Intente desde Chrome en el computador.'); } setTimeout(() => f.remove(), 60000); }, 400);
@@ -1611,3 +1527,87 @@ document.addEventListener('keydown', ev => {
 })();
 })();
 </script>
+<!-- tema oscuro (10 dic 2026): va aqui, fuera del JavaScript -->
+<style id="tema-oscuro">
+/* ===== TEMA OSCURO tipo vidrio (10 dic 2026), generado. Para volver al diseño claro, borrar desde aquí hasta FIN TEMA OSCURO. ===== */
+@media screen{
+:root{color-scheme:dark}
+html,body{background:radial-gradient(900px 620px at 18% 4%,rgba(74,155,232,.26),transparent 70%),radial-gradient(900px 700px at 92% 45%,rgba(24,102,176,.20),transparent 70%),#040D1A fixed;color:#E6EEF7}
+body{background:radial-gradient(900px 620px at 18% 4%,rgba(74,155,232,.26),transparent 70%),radial-gradient(900px 700px at 92% 45%,rgba(24,102,176,.20),transparent 70%),#040D1A fixed;color:#E6EEF7}
+body::before{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.barra{background:rgba(8,22,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.marca{color:#8FCBFF}
+.marca small{color:#A9BACB}
+.perfil{color:#A9BACB}
+.perfil select{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.menu{background:rgba(8,22,40,.94);border-right-color:rgba(74,155,232,.24);border-bottom-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.menu button{color:#E6EEF7}
+nav.menu button:hover{background:rgba(14,34,60,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.menu button.on{background:rgba(14,34,60,.94);color:#8FCBFF;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+nav.menu .grupo{color:#A9BACB}
+.tit-p h1{color:#8FCBFF}
+.tit-p p{color:#A9BACB}
+.caja{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cifra{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.cifra b{color:#8FCBFF}
+.cifra span{color:#A9BACB}
+.btn.l{background:rgba(74,155,232,.12);color:#8FCBFF}
+.btn.l:hover{background:rgba(74,155,232,.12)}
+.btn.r{background:rgba(74,155,232,.12);color:#E2A59F}
+label.c{color:#A9BACB}
+input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);color:#E6EEF7;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tabla{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+th{color:#A9BACB;background:rgba(255,255,255,.045);border-bottom-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+td{border-bottom-color:rgba(74,155,232,.24)}
+.p-ok{background:rgba(74,155,232,.12);color:#8FCBFF}
+.p-no{background:rgba(74,155,232,.12);color:#E2A59F}
+.p-esp{background:rgba(255,255,255,.045);color:#DEC29A;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.p-int{background:rgba(74,155,232,.12);color:#8FCBFF}
+.mini{background:rgba(74,155,232,.12)}
+.aviso.rojo{background:rgba(74,155,232,.12);color:#E2A59F;border-color:rgba(74,155,232,.24)}
+.aviso.azul{background:rgba(74,155,232,.12);color:#8FCBFF;border-color:rgba(74,155,232,.24)}
+.aviso.verde{background:rgba(74,155,232,.12);color:#8FCBFF;border-color:rgba(74,155,232,.24)}
+.nota{color:#A9BACB}
+.carne .cab .lg{background:rgba(8,22,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.carne .foto{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.carne .qr{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.carne .sello{border-color:rgba(74,155,232,.24)}
+.carne.reverso{color:#E6EEF7}
+.carne.reverso .fondo{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.carne.reverso .firma{color:#A9BACB}
+.carne.reverso .sg{color:#A9BACB}
+.verif .ficha img{background:rgba(74,155,232,.12)}
+.hoja{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ventana{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ventana h2{color:#8FCBFF}
+.chip{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.plan{border-color:rgba(74,155,232,.24);background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.plan b{color:#8FCBFF}
+.hero h1{color:#8FCBFF}
+.hero p{color:#A9BACB}
+.sec>h2{color:#8FCBFF}
+.tarjeta{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tarjeta>b{color:#8FCBFF}
+.foto-sec{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.foto-sec figcaption{background:rgba(255,255,255,.045);color:#A9BACB;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+details.faq{background:rgba(255,255,255,.045);border-color:rgba(74,155,232,.24);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+details.faq p{color:#A9BACB}
+input[type=checkbox]{background:rgba(255,255,255,.045);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+label.chk{color:#E6EEF7}
+.ojo{background:rgba(74,155,232,.12);color:#8FCBFF}
+.enlace{color:#8FCBFF}
+h2.sub{color:#8FCBFF}
+.barra-fija{background:rgba(8,22,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pieapp{color:#A9BACB}
+html,body{background:radial-gradient(900px 620px at 18% 4%,rgba(74,155,232,.26),transparent 70%),radial-gradient(900px 700px at 92% 45%,rgba(24,102,176,.20),transparent 70%),#040D1A fixed}
+input,select,textarea{background-color:rgba(255,255,255,.06);color:#E6EEF7;border-color:rgba(74,155,232,.24)}
+input::placeholder,textarea::placeholder{color:#7F93A8}
+select option{background:#0A1A30;color:#E6EEF7}
+h1,h2,h3{letter-spacing:-.3px}
+[style*="background:#fff"],[style*="background: #fff"],[style*="background:white"],[style*="background-color:#fff"],[style*="background:#FFF"],[style*="background:#ffffff"],[style*="background:#F4F8FB"],[style*="background:#f4f8fb"]{background:rgba(255,255,255,.045)!important}
+[style*="color:#1C2B39"],[style*="color:#1c2b39"],[style*="color:#333"],[style*="color:#222"],[style*="color:#000"]{color:#E6EEF7!important}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#040D1A}::-webkit-scrollbar-thumb{background:rgba(74,155,232,.35);border-radius:8px}
+html{background-color:#040D1A}body{background-repeat:no-repeat!important;background-attachment:fixed!important;min-height:100vh}
+}
+/* ===== FIN TEMA OSCURO ===== */
+</style>
